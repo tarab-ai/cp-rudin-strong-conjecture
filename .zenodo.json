@@ -1,0 +1,28 @@
+{
+  "title": "The strong Rudin conjecture for common differences up to one million and for moduli with at most sixteen square roots of unity",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Rudin's conjecture",
+    "squares in arithmetic progressions",
+    "quadratic congruences",
+    "square roots of unity",
+    "computational number theory"
+  ]
+}
