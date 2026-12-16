@@ -1,0 +1,9 @@
+part 1, q <= 3000000
+  (H1) fails for 35 values of q, the largest 1560; those above 400: [840, 1320, 1560]
+  rho(q) > 0.8 sqrt(q) for 32 values of q, the largest 1560; all divide 2882880: True
+  (H2) fails for 20 values of q with rho(q) >= 8: [24, 40, 48, 56, 60, 72, 80, 84, 88, 105, 120, 168, 240, 264, 280, 312, 336, 360, 840, 1320]
+  largest rho(q)/sqrt(q): [(1.633, 24), (1.4606, 120), (1.4142, 8), (1.2649, 40)]
+  sieve agrees with brute force for q < 700
+part 2, 3 <= q <= 1500: 2405988 windows of roots in distinct classes, 1545084 of them with more than rho/2 roots
+  window lemma failures: 0 ; proposition failures: 0 ; failures of q/P* < 2(N-1): 0
+  smallest value of 2(N-1) P*/q on a window with more than rho/2 roots: 1.0027 (q = 1500)

@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -15,7 +16,9 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The strong Rudin conjecture for common differences up to one million and for moduli with at most sixteen square roots of unity}
+\input{numbers}
+
+\title[The strong Rudin conjecture for small and for simple moduli]{The strong Rudin conjecture for common differences up to one million and for moduli with at most thirty-two square roots of unity}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -25,18 +28,552 @@
 \begin{document}
 
 \begin{abstract}
+Let $Q(N;q,a)$ be the number of squares among the $N$ terms $a$, $a+q$, \dots, $a+(N-1)q$.  The strong form of Rudin's conjecture says that $Q(N;q,a)\le Q(N;24,1)$ for all $N\ge 6$; Gonz\'alez-Jim\'enez and Xarles proved it for $6\le N\le 52$.  We approach it through the common difference $q$ instead of the length $N$.
+
+First, a computation: the inequality holds for every $q\le 10^6$, every $a$ and every $N\ge 6$.  For these $q$, at the lengths $N\ge 8$ where $Q(N;24,1)$ increases, $24n+1$ is the only progression with squarefree $\gcd(q,a)$ that attains equality.  The computation is finite because $24$ is the unique modulus that maximises $\rho(q)/\sqrt q$, where $\rho(q)$ is the number of square roots of $1$ modulo $q$.  Two independently written programs carried it out and agree.
+
+Second, a structural result: in a counterexample with $\gcd(a,q)=1$ the square roots of the squares lie in pairwise different classes modulo $q$ and occupy at most half of the $\rho(q)$ classes of square roots.  Together with the theorem of Gonz\'alez-Jim\'enez and Xarles, a count of roots modulo a divisor of $q$, and a direct check of $463$ exceptional moduli, this gives the strong conjecture for every $q$ with $\rho(q)\le 32$, in particular for every $q$ with at most four distinct prime factors; without that theorem it gives it for $\rho(q)\le 8$.
+
+All of this is for every $N\ge 6$, and so complements a recent theorem of GeWu SciLab for large $N$.  A counterexample would need $q>10^6$, $\rho(q)\ge 64$, at least $13$ squares and at least $53$ terms.  The conjecture itself remains open.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
+For integers $N\ge 1$, $q\ne 0$ and $a$ let $Q(N;q,a)$ be the number of squares among the $N$ terms
+\[
+a,\quad a+q,\quad \dots,\quad a+(N-1)q ,
+\]
+and let $Q(N)$ be the maximum of $Q(N;q,a)$ over all $q\ne 0$ and $a$.  Rudin \cite{Ru} asked whether
+$Q(N)=O(\sqrt N)$.  Szemer\'edi \cite{Sz} proved $Q(N)=o(N)$, Bombieri, Granville and Pintz \cite{BGP} proved
+$Q(N)\le N^{2/3+o(1)}$, and Bombieri and Zannier \cite{BZ} proved $Q(N)\le N^{3/5+o(1)}$; this is the best
+unconditional bound.  Kravatskiy \cite{Kr} recently deduced $Q(N)=O(\sqrt N)$ from the $abc$ conjecture.
+
+The progression $24n+1$ contains the squares of all integers prime to $6$, and no progression is known to
+do better once $N\ge 6$.  Write
+\[
+f(N)=Q(N;24,1)=\#\{\,y\ge 1:\ \gcd(y,6)=1,\ y^2\le 24N-23\,\},
+\]
+so that $f(N)=\sqrt{8N/3}+O(1)$.
+The \emph{strong Rudin conjecture}, in the form studied by Gonz\'alez-Jim\'enez and Xarles \cite{GJX}, is
+\begin{equation}\label{strong}
+Q(N;q,a)\le f(N)\qquad\text{for all } q\ne 0,\ a\in\mathbb Z \text{ and } N\ge 6 .
+\end{equation}
+The restriction $N\ge 6$ is needed: $49,169,289,409,529$ is a progression with difference $120$ and four squares, while $f(5)=3$.
+Gonz\'alez-Jim\'enez and Xarles proved \eqref{strong} for $6\le N\le 52$ and every $q$, by determining the
+rational points on a family of curves \cite[Theorem 1]{GJX}.  They also proved, for the lengths
+$8\le N\le 52$ at which $f$ increases, that equality holds in \eqref{strong} with $\gcd(q,a)$ squarefree and
+$q>0$ only for $(q,a)=(24,1)$, and conjectured this for all such $N$ (the \emph{super-strong} conjecture).
+
+This paper takes the other direction and fixes the common difference instead of the length.  Reversing the
+progression we may and do assume $q\ge 1$.  Let $\rho(q)$ be the number of solutions of $u^2\equiv 1\pmod q$.
+
+\begin{theorem}[computation]\label{thm:comp}
+For every $1\le q\le 10^6$, every $a\in\mathbb Z$ and every $N\ge 6$ we have $Q(N;q,a)\le f(N)$.
+Moreover, if $1\le q\le 10^6$, $\gcd(q,a)$ is squarefree, $N\ge 8$, $f(N)>f(N-1)$ and $Q(N;q,a)=f(N)$, then $(q,a)=(24,1)$.
+\end{theorem}
+
+\begin{theorem}[structure of a counterexample]\label{thm:half}
+Let $q\ge 1$ and $\gcd(a,q)=1$, let $N\ge 6$, and suppose that $c:=Q(N;q,a)>f(N)$.  Then
+\begin{enumerate}
+\item[(a)] $q>10^6$;
+\item[(b)] the positive square roots of the $c$ squares are pairwise incongruent modulo $q$;
+\item[(c)] $c\le \rho(q)/2$;
+\item[(d)] $N\ge 53$, $c\ge 13$ and $\rho(q)\ge 64$.
+\end{enumerate}
+Part \textup{(a)} is Theorem~\ref{thm:comp}.  Part \textup{(d)} uses the theorem of Gonz\'alez-Jim\'enez and Xarles, which with \textup{(c)} gives
+$\rho(q)\ge 32$; the value $32$ is then excluded by counting roots modulo a divisor of $q$ and by a direct check of \numExcCount\ moduli
+(Proposition~\ref{prop:32}).  Parts
+\textup{(b)} and \textup{(c)} are proved for $q>1560$ without any computation and without \cite{GJX}; by themselves they
+give $c\ge 5$ and $\rho(q)\ge 16$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rho}
+\textup{(i)} If $\rho(q)\le 8$, then \eqref{strong} holds for this $q$, every $a$ and every $N\ge 6$.
+
+\textup{(ii)} If $\rho(q)\le 32$, the same is true; this part uses \cite[Theorem 1]{GJX} and Proposition~\ref{prop:32}.
+\end{corollary}
+
+Since $\rho(q)=2^{\omega(m)}\cdot\{1,1,2,4\}$ for $q=2^em$ with $m$ odd and $e=0,1,2,\ge 3$, the condition
+$\rho(q)\le 32$ means: $m$ has at most five distinct prime factors if $e\le 1$, at most four if $e=2$, and at
+most three if $e\ge 3$.  It holds for every $q$ with at most four distinct prime factors.  Part (i) covers, for example, all prime
+powers and all products of two prime powers.  A reduction to coprime classes (Lemma~\ref{lem:red}) shows that if
+\eqref{strong} fails at all then it fails with $\gcd(a,q)=1$, so Theorem~\ref{thm:half} describes the least
+constrained counterexample.
+
+\subsection*{What is and is not new}
+The elementary facts on which the paper rests are standard.  The reduction to $\gcd(a,q)=1$ and the count of
+roots of $x^2\equiv a\pmod q$ in an interval, which give $Q(N;q,a)\ll 2^{\omega(q)}(1+\sqrt{N/q})$, are in
+Cilleruelo and Granville \cite[Sections 4 and 5]{CG} and in \cite[Sections 2 and 6]{Kr}.  Bourgain and Demeter
+\cite{BD} proved $Q(N;q,a)\ll d(q)\sqrt N$, where $d$ is the divisor function; see also \cite{No}.  Cilleruelo and Granville
+\cite[Theorem 10 and the remark after it]{CG} proved that an interval of length $\sqrt q$ contains at most
+$\log(4q)/\log 2$ roots of $x^2\equiv a\pmod q$, which gives $Q(N;q,a)\ll\sqrt N\log q$, and they quote from
+\cite{BGP} that the large sieve gives $Q(N;q,a)\ll\sqrt N\log N$ unless $q\ge e^{\sqrt N}$ \cite[Section 9]{CG}.  The
+work reported here began as an attempt to prove or disprove \eqref{strong}, and that attempt rediscovered
+the bound $\sqrt N\log q$ with the argument of \cite[Theorem 10]{CG}; we do not repeat it.
+
+These bounds concern the order of magnitude.  For the strong form \eqref{strong}, which compares with $f(N)$
+exactly, we know of the following works besides \cite{GJX}.  Three recent notes of Yu \cite{Yu1,Yu3,Yu2} show that a progression has fewer than
+$f(N)$ squares when its first term exceeds an explicit cutoff, of the order of $q(N-1)^2$ times a factor depending on $q$ and $N$; the later two drop the condition $\gcd(a,q)=1$ and, for large $N$, allow $\log q$ up to a multiple of $\sqrt N\log N$.
+A recent paper of GeWu SciLab \cite{GW} proves, for each fixed $0<\eta<1$, that \eqref{strong} and the super-strong conjecture hold
+for all $N\ge N_0(\eta)$ and all $q$ with at most $(1-\eta)\log_2N$ distinct odd prime factors, and that among the other
+progressions $120n+1$ and $120n+49$ come next \cite[Theorem 1.1]{GW}.  The threshold $N_0(\eta)$ is not made explicit in general; for
+$q\le N^A$ an explicit sufficient condition is given, one part of which is $\sqrt{32/15}\,\sqrt{N-1}-17\ge 7200$ \cite[(4.1)]{GW}.
+
+That theorem and the results here are complementary.  It is asymptotic in $N$ and allows the number of prime factors of $q$ to
+grow with $N$; Theorem~\ref{thm:comp} and Corollary~\ref{cor:rho} hold for every $N\ge 6$, but only for $q\le 10^6$ or
+$\rho(q)\le 32$.  Neither contains the other.  Two points of contact: the count of roots modulo a divisor of $q$ in
+Section~\ref{sec:32} is the device of \cite[(2.7)]{GW}, and Table~\ref{tab:records} shows a progression of difference $120$ in
+second place for $5$ to $30$ squares, as \cite{GW} proves for large $N$.
+
+We found no earlier verification of \eqref{strong} organised by the common
+difference, and no earlier statement of Theorem~\ref{thm:half}\,(b),\,(c) or of Corollary~\ref{cor:rho}; we cannot rule one out.
+The search is described in the repository \cite{repo}.
+
+\section{Preliminaries}
+
+\subsection{The comparison function}
+Let $y_1<y_2<\cdots$ be the positive integers prime to $6$, so $y_c=3c-2$ for odd $c$ and $y_c=3c-1$ for even
+$c$.  Since $y^2\equiv 1\pmod{24}$ exactly when $\gcd(y,6)=1$, the squares in $24n+1$ are the $y_c^2$.  Put
+\[
+n(c)=\frac{y_c^2-1}{24}+1 ,
+\]
+the least number of terms of $24n+1$ that contain $c$ squares; $n(c)-1$ runs through the generalised
+pentagonal numbers $0,1,2,5,7,12,15,22,\dots$.
+
+\begin{lemma}\label{lem:f}
+For $N,c\ge 1$: $f(N)\ge c$ if and only if $N\ge n(c)$; $n(c)\le (3c^2-2c)/8+1$; and
+\[
+f(N)>\sqrt{8(N-1)/3}-\tfrac23 .
+\]
+\end{lemma}
+\begin{proof}
+The first statement is the definition, and the second follows from $y_c\le 3c-1$.  For real $t\ge 0$ the number of
+$y\le t$ prime to $6$ is at least $(t-2)/3$: on $[6k,6k+1)$ it is $2k$, on $[6k+1,6k+5)$ it is $2k+1$, and
+on $[6k+5,6k+6)$ it is $2k+2$.  With $t=\sqrt{24N-23}>\sqrt{24(N-1)}$ this gives the bound.
+\end{proof}
+
+\subsection{Square roots modulo \texorpdfstring{$q$}{q}}
+Let $G_q=\{u \bmod q:\ u^2\equiv 1\}$, a group of order $\rho(q)$.
+
+\begin{lemma}\label{lem:rho}
+\textup{(i)} $\rho$ is multiplicative, $\rho(p^e)=2$ for odd primes $p$, and $\rho(2)=1$, $\rho(4)=2$,
+$\rho(2^e)=4$ for $e\ge 3$.  In particular $\rho(q')\le\rho(q)$ if $q'\mid q$.
+
+\textup{(ii)} If $\gcd(a,q)=1$, the solutions of $x^2\equiv a\pmod q$ form either the empty set or a coset
+$rG_q$.
+
+\textup{(iii)} $\rho(q)\le\sqrt{8q/3}$, with equality only for $q=24$.
+
+\textup{(iv)} $\rho(q)\le 0.8\sqrt q$ for every $q>1560$.
+\end{lemma}
+\begin{proof}
+(i) is the Chinese remainder theorem and the structure of the units modulo prime powers.  (ii): if $x^2\equiv y^2\equiv a$
+then $(yx^{-1})^2\equiv 1$.  For (iii) and (iv) put $\psi(p^e)=\rho(p^e)p^{-e/2}$, so that
+$\rho(q)/\sqrt q$ is the product of $\psi$ over the prime powers exactly dividing $q$.  We have
+$\psi(8)=\sqrt2$, $\psi(3)=2/\sqrt3$, and $\psi\le 1$ at every other prime power, with $\psi<1$ except at $4$ and $16$.
+This proves (iii).  For (iv): $\psi(P)\le 2/\sqrt{17}<0.4851$ for odd prime powers $P\ge 17$ and
+$\psi(2^e)\le 4/\sqrt{128}$ for $e\ge 7$.  If such a prime power $P$ divides $q$ exactly, then by (iii)
+$\rho(q)/\sqrt q\le 0.4851\cdot\sqrt{8/3}<0.8$.  Otherwise $q$ divides $2^6\cdot 3^2\cdot 5\cdot 7\cdot 11\cdot 13$, which
+has $336$ divisors; among them $\rho(q)>0.8\sqrt q$ holds for exactly \numBigRho\ values, the largest being $1560$.
+\end{proof}
+
+\subsection{Reduction to coprime classes}
+The next lemma is standard \cite{CG,Kr}; we state the form needed for \eqref{strong}.
+
+\begin{lemma}\label{lem:red}
+Let $q\ge 1$, $a\in\mathbb Z$ and $N\ge 1$ with $Q(N;q,a)\ge 1$, and write $\gcd(a,q)=g_0g_1^2$ with $g_0$ squarefree.  Then
+there are $q'=q/\gcd(a,q)$ and an integer $a''$ prime to $q'$ with
+\[
+Q(N;q,a)\le Q(\lceil N/g_0\rceil;\,q',a'').
+\]
+\end{lemma}
+\begin{proof}
+Let $g=\gcd(a,q)$, $a=ga'$, $q=gq'$.  If $a+qn=x^2$ then $g\mid x^2$, so $x=g_0g_1z$ and $g_0z^2=a'+q'n$.  As
+$\gcd(a',q')=1$ and such an $n$ exists, $\gcd(g_0,q')=1$.  Hence $n$ lies in one residue class modulo $g_0$;
+let $n_0$ be its least non-negative element, and write $n=n_0+g_0k$ with $0\le k<\lceil N/g_0\rceil$.  Then
+$z^2=a''+q'k$ with $a''=(a'+q'n_0)/g_0$, and different $n$ give different $k$.  A prime dividing $q'$ and
+$a''$ would divide $a'+q'n_0$ and so $a'$.
+\end{proof}
+
+\begin{corollary}\label{cor:red}
+Let $q\ge 1$.  If $Q(N;q',a)\le f(N)$ for every $q'\mid q$, every $a$ prime to $q'$ and every $N\ge 6$, then
+$Q(N;q,a)\le f(N)$ for every $a\in\mathbb Z$ and every $N\ge 6$.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{lem:red} put $N'=\lceil N/g_0\rceil\le N$.  If $N'\ge 6$ then
+$Q(N';q',a'')\le f(N')\le f(N)$.  If
+$N'\le 5$, extend the progression to six terms:
+\[
+Q(N';q',a'')\le Q(6;q',a'')\le f(6)\le f(N).\qedhere
+\]
+\end{proof}
+
+\subsection{Windows}
+Fix $q\ge 2$ and $a$ prime to $q$ for which $x^2\equiv a\pmod q$ is soluble, and let $x_1<x_2<\cdots$ be the
+positive solutions; $0$ is not one of them.  By Lemma~\ref{lem:rho} there are $\rho=\rho(q)$ of them in every interval of
+$q$ consecutive integers, and $x_{i+\rho}=x_i+q$.  For $i<m$ the \emph{window} $W(i,m)=\{x_i,\dots,x_m\}$ has
+$c=m-i+1$ elements and \emph{length}
+\[
+N(i,m)=\frac{x_m^2-x_i^2}{q}+1 .
+\]
+If $N$ consecutive terms of a progression $a'+qn$ with $a'\equiv a\pmod q$ contain squares, these are the squares of the
+elements of a window, and $N\ge N(i,m)$; conversely the $N(i,m)$ terms from $x_i^2$ to $x_m^2$ contain exactly
+$c$ squares.  Call the window \emph{bad} if $N(i,m)<n(c)$, that is, if $c>f(N(i,m))$, and a \emph{tie} if
+$N(i,m)=n(c)$.
+
+\begin{lemma}\label{lem:bad}
+Suppose that no window of the class $a\bmod q$ is bad, except possibly windows of length $5$.  Then
+$Q(N;q,a')\le f(N)$ for all $a'\equiv a\pmod q$ and all $N\ge 6$.
+\end{lemma}
+\begin{proof}
+Let $N\ge 6$ terms contain $c\ge 2$ squares, the squares of $W(i,m)$.  If the window is not bad,
+$N\ge N(i,m)\ge n(c)$ and $f(N)\ge c$.  If it is bad of length $5$, then $c\le 4$: otherwise $W(i,i+3)$ would be a
+window of length at most $4$ with four elements, which is bad because $n(4)=6$, against the hypothesis.  So $c\le 4=f(6)\le f(N)$.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+$N(i+\rho,m+\rho)=N(i,m)+2(x_m-x_i)$.  Hence if no window with $x_i<q$ is bad, none is; and if no window with $x_i<q$ is bad or a tie, none is.
+\end{lemma}
+
+\begin{lemma}\label{lem:long}
+Let $q\ne 24$ and
+\[
+d^*(q)=\frac{\rho+2/3}{\sqrt{8/(3q)}-\rho/q},
+\]
+which is positive by Lemma~\ref{lem:rho}\,\textup{(iii)}.  If $x_m-x_i\ge d^*(q)$, then $m-i+1<f(N(i,m))$; in
+particular $W(i,m)$ is neither bad nor a tie.
+\end{lemma}
+\begin{proof}
+Let $d=x_m-x_i$ and $N=N(i,m)$.  Each residue class has at most $d/q+1$ elements in $[x_i,x_m]$, so
+$c\le\rho(d/q+1)$.  Also $N-1=d(x_m+x_i)/q>d^2/q$.  By Lemma~\ref{lem:f},
+$f(N)>d\sqrt{8/(3q)}-\tfrac23\ge\rho(d/q+1)\ge c$, where the middle inequality is $d\ge d^*(q)$.
+\end{proof}
+
+Lemmas \ref{lem:shift} and \ref{lem:long} reduce \eqref{strong} for a given $q\ne 24$ to the finitely many windows
+with $x_i<q$ and $x_m-x_i<d^*(q)$.  This is where the number $24$ enters: by
+Lemma~\ref{lem:rho}\,(iii) it is the only modulus for which the roots of a class are as dense as the squares
+in $24n+1$ require.  The same count gives a bound for all $N$:
+
+\begin{corollary}\label{cor:plus}
+$Q(N;q,a)\le f(N)+\rho(q)$ for all $q\ge 1$, $a\in\mathbb Z$ and $N\ge 1$.
+\end{corollary}
+\begin{proof}
+For $\gcd(a,q)=1$ the roots lie in an interval of length $d\le\sqrt{q(N-1)}$, so
+$Q(N;q,a)\le\rho+(\rho/\sqrt q)\sqrt{N-1}\le\rho+\sqrt{8(N-1)/3}<f(N)+\rho+\tfrac23$.  The general case follows from
+Lemma~\ref{lem:red} and Lemma~\ref{lem:rho}\,(i).
+\end{proof}
+
+\subsection{The moduli \texorpdfstring{$1$}{1} and \texorpdfstring{$24$}{24}}
+
+\begin{lemma}\label{lem:124}
+Let $q\in\{1,24\}$ and $\gcd(a,q)=1$.  If $N$ consecutive terms of $a+qn$ contain $c$ squares, then $N\ge n(c)$.  For $c\ge 3$
+equality holds only if $q=24$ and the first of the $N$ terms is $1$.
+\end{lemma}
+\begin{proof}
+The case $c=1$ is trivial; let $c\ge 2$.
+
+$q=1$: if the least square is $x^2$ with $x\ge 0$, then $N\ge (x+c-1)^2-x^2+1\ge(c-1)^2+1$, and
+$(c-1)^2+1-\bigl((3c^2-2c)/8+1\bigr)=(5c-4)(c-2)/8\ge 0$, with equality only for $c=2$.
+
+$q=24$: the only class of squares prime to $24$ is $1$, and the roots are the $y_j$.  Let the squares be
+$y_s^2,\dots,y_{s+c-1}^2$ and $D=y_c-y_1$.  The gaps of the $y_j$ alternate $4,2,4,2,\dots$, so
+$y_{s+c-1}-y_s$ equals $D$, or $D-2$ when $s$ and $c$ are both even.  For $s\ge 2$ we have $y_s\ge 5$, hence
+$y_{s+c-1}+y_s\ge 10+(y_{s+c-1}-y_s)$ and
+$24(N-1)\ge\min\{D(D+10),\,(D-2)(D+8)\}\ge D(D+2)=24(n(c)-1)$, with equality only if $D=4$, that is $c=2$.
+\end{proof}
+
+\section{A counterexample uses at most half of the classes}
+
+\begin{lemma}\label{lem:pigeon}
+Let $q\ge 3$ and $\gcd(a,q)=1$.  Suppose that a window of length $N$ consists of $c>\rho(q)/2$ roots that are
+pairwise incongruent modulo $q$.  Then
+\[
+\gcd(u-1,q)<2(N-1)\qquad\text{for every } u\in G_q,\ u\ne 1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $T\subset rG_q$ be the set of classes of the roots in the window, and let $u\in G_q$, $u\ne 1$.  Since
+$|T|+|uT|>|rG_q|$, the sets $T$ and $uT$ meet: the window contains roots $x\ne y$ with $y\equiv ux\pmod q$.
+
+Take first $u=-1$, which is in $G_q$ and differs from $1$ because $q\ge 3$.  Then $q\mid x+y$, so the larger of $x,y$ exceeds $q/2$, and so does the largest
+root $x_m$ of the window.  From $(x_m-x_i)(x_m+x_i)=q(N-1)$ we get $x_m-x_i<2(N-1)$.
+
+Now let $u$ be arbitrary.  As $\gcd(x,q)=1$, we have $\gcd(y-x,q)=\gcd((u-1)x,q)=\gcd(u-1,q)$, and this number divides
+the non-zero integer $y-x$.  Hence $\gcd(u-1,q)\le|y-x|\le x_m-x_i<2(N-1)$.
+\end{proof}
+
+To use the lemma we need an element of $G_q$ for which $\gcd(u-1,q)$ is large.  If $4\mid q$ put
+$P^*(q)=2$ and $u^*=1+q/2$.  Otherwise, if $q$ has an odd prime factor, let $P^*(q)$ be the least odd prime
+power exactly dividing $q$ and let $u^*\equiv -1\pmod{P^*(q)}$, $u^*\equiv 1\pmod{q/P^*(q)}$.  In both cases
+$u^*\in G_q$, $u^*\ne 1$ and $\gcd(u^*-1,q)=q/P^*(q)$.
+
+\begin{lemma}\label{lem:arith}
+If $q\ge 1536$ and $\rho(q)\ge 8$, then $q/P^*(q)\ge\tfrac34\rho(q)^2$.
+\end{lemma}
+\begin{proof}
+Write $q=2^em$ with $m$ odd, and let $P_1<\dots<P_k$ be the prime powers exactly dividing $m$.  Then $P_j$ is at
+least the $j$-th odd prime, because $P_1,\dots,P_j$ involve $j$ different odd primes.
+
+$e\le 1$: here $\rho=2^k$, $k\ge 3$ and $q/P^*\ge P_2\cdots P_k$.  For $k=3$,
+$P_2P_3>m^{2/3}\ge 768^{2/3}>48$.  For $k\ge 4$, $P_2\cdots P_k\ge 385\cdot 13^{k-4}\ge 192\cdot 4^{k-4}$.
+
+$e=2$: here $\rho=2^{k+1}$ and $q/P^*=q/2\ge 768$, which is enough for $k\le 3$.  For $k\ge 4$,
+$q/2=2m\ge 2310\cdot 13^{k-4}\ge 768\cdot 4^{k-4}$.
+
+$e\ge 3$: here $\rho=2^{k+2}$ and $q/2\ge 768$ is enough for $k\le 3$.  For $k\ge 4$,
+$q/2\ge 4m\ge 4620\cdot 13^{k-4}\ge 3072\cdot 4^{k-4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+Let $\gcd(a,q)=1$, $N\ge 6$ and $c=Q(N;q,a)>f(N)$; then $c\ge 5$ because $f(6)=4$.  The squares are the
+squares of a window $W=W(i,m)$ with $N_W:=N(i,m)\le N$, so $f(N_W)\le f(N)<c$ and $W$ is bad: $N_W\le n(c)-1$.
+
+(a) is Theorem~\ref{thm:comp}.  From now on $q>1560$; nothing else from Theorem~\ref{thm:comp} is used.
+
+(b) By Lemma~\ref{lem:rho}\,(iv), $2\rho+\tfrac23\le 1.6\sqrt q+\tfrac23\le\sqrt{8q/3}$, which says that $d^*(q)\le q$.  By
+Lemma~\ref{lem:long} a bad window has $x_m-x_i<d^*(q)\le q$, so its elements are pairwise incongruent modulo $q$.  In
+particular $\rho\ge c\ge 5$, hence $\rho\ge 8$.
+
+(c) Suppose $c>\rho/2$.  Lemma~\ref{lem:pigeon} with $u=u^*$ and Lemma~\ref{lem:f} give
+\[
+\frac{q}{P^*(q)}<2(N_W-1)\le 2\bigl(n(c)-2\bigr)\le 2\bigl(n(\rho)-2\bigr)\le\frac{3\rho^2-2\rho}{4}-2<\frac34\rho^2 ,
+\]
+which contradicts Lemma~\ref{lem:arith}.
+
+(d) By \cite[Theorem 1]{GJX}, $Q(N;q,a)\le f(N)$ for $6\le N\le 52$.  So $N\ge 53$ and $c\ge f(53)+1=13$, and by (c)
+$\rho\ge 26$, that is $\rho\ge 32$.  Proposition~\ref{prop:32} in the next section excludes $\rho=32$.  Without \cite{GJX}, $c\ge 5$ and (c) give $\rho\ge 10$, that is $\rho\ge 16$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rho}]
+Let $\rho(q)\le 32$.  Every $q'\mid q$ has $\rho(q')\le 32$, so by Theorem~\ref{thm:half} there is no
+counterexample with modulus $q'$ and $\gcd(a,q')=1$.  Corollary~\ref{cor:red} gives (ii).  If
+$\rho(q)\le 8$ the same argument needs only parts (a), (b) and (c): by the last sentence of the proof of Theorem~\ref{thm:half} a
+counterexample has $\rho\ge 16$.
+\end{proof}
+
+\begin{remark}[a constraint on every window]\label{rem:window}
+The proof of Lemma~\ref{lem:pigeon} uses only two roots.  In general, let $x<y$ be elements of a window of length
+$N\ge 2$ with largest element $X$.  Then $x_m-x_i<q(N-1)/X$, and since $q$ divides $\gcd(y-x,q)\gcd(y+x,q)$,
+\[
+\frac{X}{N-1}<\gcd(x+y,q)<2X,\qquad \frac{q}{2X}<\gcd(y-x,q)<\frac{q(N-1)}{X}.
+\]
+For $y\equiv ux$ these are $\gcd(u+1,q)$ and $\gcd(u-1,q)$, and the pair determines $u\in G_q$.  A bad window
+with $c$ elements and $q>1560$, whose roots are pairwise incongruent by Theorem~\ref{thm:half}\,(b), therefore yields at least $c-1$ elements $u\ne 1$ of $G_q$ for which the divisors $\gcd(u+1,q)$ of $q$ lie in a common
+interval $(L,\tfrac34c^2L)$.  For odd $q$ these are $c-1$ different unitary divisors of $q$.  When $c\le\rho/2$ we do not know how to turn this into a contradiction.
+\end{remark}
+
+\section{Moduli with thirty-two square roots of unity}\label{sec:32}
+
+When $\rho(q)=32$, Theorem~\ref{thm:half}\,(c) allows up to $16$ roots, and Lemma~\ref{lem:pigeon} says nothing.  Here we count the
+roots modulo a divisor of $q$ instead, as in \cite[(2.7)]{GW}.  For $E\mid q$ and $\gcd(a,q)=1$ let $k_q(E)$ be the number of classes modulo $E$ that contain
+roots of $x^2\equiv a\pmod q$.
+
+\begin{lemma}\label{lem:div}
+Let $q=2^em$ and $E=2^fE'$ with $m$, $E'$ odd and $E\mid q$.  Then $k_q(E)=\kappa\cdot 2^{\omega(E')}$, where $\kappa=1$ if $f\le 1$,
+$\kappa=4$ if $f=e\ge 3$, and $\kappa=2$ in all other cases.  If a window of length $N$ has more than $k_q(E)$ elements, then
+$E^2<q(N-1)$.
+\end{lemma}
+\begin{proof}
+The roots form a coset $rG_q$, and $G_q$ is the product of the groups $G_{p^j}$ over the prime powers $p^j$ exactly dividing
+$q$, so $k_q(E)$ is the product over the prime powers $p^i$ exactly dividing $E$ of the number of classes modulo $p^i$ that
+contain roots of $x^2\equiv a\pmod{p^j}$.  For odd $p$ the two roots $\pm r$ differ modulo $p$.  For $p=2$ and $j\ge 3$ the roots are
+$\pm r$ and $\pm r+2^{j-1}$; modulo $2^i$ with $2\le i<j$ they fall into the two classes of $\pm r$, which differ because
+$2r\not\equiv 0\pmod 4$, modulo $2^j$ they are four classes, and modulo $2$ one class.  For $j=2$ the roots are $\pm r$, and for $j=1$ there is one.
+
+If the window $W(i,m)$ has more than $k_q(E)$ elements, two of them, $x<y$, are congruent modulo $E$.  Then $y-x\ge E$ and
+$y+x>E$, so $q(N-1)=x_m^2-x_i^2\ge y^2-x^2>E^2$.
+\end{proof}
+
+The only point beyond \cite{GW} is that the factor $2^{e-1}$ of $q$ carries two classes, not four.
+
+\begin{proposition}\label{prop:32}
+Let $\rho(q)=32$ and $\gcd(a,q)=1$.  Then $Q(N;q,a)\le f(N)$ for all $N\ge 6$.
+\end{proposition}
+\begin{proof}
+Suppose not.  By parts (a) to (c) of Theorem~\ref{thm:half} and the first half of the proof of (d), $q>10^6$ and there is a bad window $W$ with $13\le c\le 16$
+elements, so that $N_W-1\le n(16)-2=91$.  By Lemma~\ref{lem:div},
+\begin{equation}\label{E91}
+E^2<91\,q\qquad\text{for every } E\mid q \text{ with } k_q(E)\le 8 .
+\end{equation}
+Write $q=2^em$ with $m$ odd and let $P_1<P_2<\cdots$ be the prime powers exactly dividing $m$.  Since $\rho(q)=32$, one of three cases holds.
+
+\emph{Type A:} $e\le 1$ and $m=P_1\cdots P_5$.  For $E=2^eP_3P_4P_5$ we have $k_q(E)=8$, and \eqref{E91} reads
+$2^eP_3P_4P_5<91\,P_1P_2$.  This forces $P_5<91$.
+
+\emph{Type B:} $e=2$ and $m=P_1\cdots P_4$.  For $E=2P_2P_3P_4$ we have $k_q(E)=8$, and \eqref{E91} reads $P_2P_3P_4<91\,P_1$.  This
+forces $P_3P_4<91$.
+
+\emph{Type C:} $e\ge 3$ and $m=P_1P_2P_3$.  Each of $E=2m$, $2^{e-1}P_2P_3$ and $2^eP_3$ has $k_q(E)=8$, and \eqref{E91} reads
+\[
+4m<91\cdot 2^e,\qquad 2^{e-2}P_2P_3<91\,P_1,\qquad 2^eP_3<91\,P_1P_2 .
+\]
+The second inequality forces $2^{e-2}P_3<91$.
+
+In each case only finitely many $q$ satisfy the inequalities.  A program lists them: there are \numExcCount, namely \numExcA\ of type A,
+\numExcB\ of type B and \numExcC\ of type C; the smallest is $840$ and the largest is \numExcLargest.  For each of them the
+program of Section~\ref{sec:direct} found every window of at most $376$ terms, in every class and at every position, and none of them is bad.
+\end{proof}
+
+\begin{remark}\label{rem:used}
+For Corollary~\ref{cor:rho} the scan of Section~\ref{sec:comp} is needed only for $q\le 1560$, and the theorem of \cite{GJX}
+only for $6\le N\le 22$.  Indeed, let $\rho(q)\le 32$ and $q>1560$.  Part (c) leaves bad windows with $5\le c\le 16$ elements.  The proof of
+Proposition~\ref{prop:32} uses only $c>8$ and excludes $9\le c\le 16$.  A bad window with $5\le c\le 8$ elements has fewer than $n(8)=23$ terms, and
+at least six, because five squares are never in arithmetic progression.
+\end{remark}
+
+\section{The computation}\label{sec:comp}
+
+\subsection{Method}
+For each $q$ with $2\le q\le 10^6$, $q\ne 24$, the programs sort the integers $1\le x<q$ by the residue of $x^2$
+modulo $q$.  For each residue $a$ prime to $q$ that occurs, and each root $x_i<q$ of the class, they run through the windows
+$W(i,m)$, $m=i+1,i+2,\dots$, continuing the roots periodically, until $x_m-x_i$ exceeds a bound $d_{\max}\ge d^*(q)$.  For every
+window they compare $N(i,m)$ with $n(c)$.  By Lemmas \ref{lem:shift} and \ref{lem:long} this examines every window
+that could be bad or a tie.
+
+All comparisons are made in $64$-bit integers; the roots stay below $3\cdot 10^6$.  Floating point is used only
+for $d_{\max}=(\rho+1)/(\sqrt{8/(3q)}-\rho/q)+2$, which exceeds $d^*(q)$ by a margin far above rounding error;
+the denominator is never small, because $\rho(q)/\sqrt q\le 16/\sqrt{120}<1.461$ for $q\ne 24$, while $\sqrt{8/3}>1.632$.
+
+\subsection{Result}
+There are \numClasses\ classes $a\bmod q$ with $\gcd(a,q)=1$ that contain squares, and the programs examined
+\numWindows\ windows.  The outcome:
+\begin{itemize}
+\item exactly \numBadFive\ window is bad: $\{7,13,17,23\}$ for $q=120$, $a=49$, of length $5$;
+\item no window with $c\ge 5$ elements is a tie.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comp}]
+Let $q\le 10^6$.  For $\gcd(a,q)=1$ the inequality follows from the result above and Lemma~\ref{lem:bad} when
+$q\notin\{1,24\}$, and from Lemma~\ref{lem:124} otherwise.  Corollary~\ref{cor:red} extends it to all $a$.
+
+For the second statement let $N=n(c_0)\ge 8$, so $c_0\ge 5$, $f(N)=c_0$ and $f(N-1)=c_0-1$, and let
+$Q(N;q,a)=c_0$ with $g=\gcd(q,a)$ squarefree.  If $g=1$, the squares form a window of length at most $N=n(c_0)$
+that is not bad, hence a tie filling all $N$ terms; there is none unless $q=24$ and $a=1$, by the result above and
+Lemma~\ref{lem:124}.  If $g\ge 2$, Lemma~\ref{lem:red} with $g_0=g$ gives $Q(N;q,a)\le Q(N';q',a'')$ with
+$N'=\lceil N/g\rceil\le N-1$, and by the first statement (and by extending to six terms when $N'\le 5$) this is at most
+$\max\{f(N-1),f(6)\}=c_0-1$.
+\end{proof}
+
+\subsection{Two programs}
+The first program is the C program of the original attempt (see the note on provenance).  The second was written
+independently in Python with Numba from the description of the method: it stores the roots in linked lists
+instead of sorted buckets, and compares $N(i,m)$ with $n(c)$ directly instead of computing $f(N)$ with a square root.  The two
+programs report the same numbers of classes and windows in each of the ten residue classes of $q$ modulo $10$ into which the run was split, the same single bad
+window, and the same shortest windows among those with $q>N(i,m)$ (the lines \texttt{EX} of the outputs).  The count of ties was made by the second program only.
+
+Three further checks are in the repository.  A third program in exact integer arithmetic, with no pruning bound,
+examined all windows of roots below $40q$ for $q\le 300$, and also every progression with $\gcd(a,q)>1$ for $q\le 120$ directly from its terms.
+The second program was rerun for $q\le 4000$ with the pruning bound widened thirtyfold, with no change in the bad windows.  A fourth
+program checked Lemmas \ref{lem:rho}\,(iv), \ref{lem:pigeon} and \ref{lem:arith} and Remark~\ref{rem:window} numerically (\numStructWindows\ windows with $q\le\numStructQ$); in
+Lemma~\ref{lem:pigeon} the ratio $2(N-1)P^*(q)/q$ comes as close to $1$ as \numStructMargin.
+
+\subsection{The direct check for Proposition~\ref{prop:32}}\label{sec:direct}
+For a single modulus $q$ the short windows of all classes can be found without listing the classes.  If $x<z$ are roots of one class
+and $z^2-x^2=qd$, then $A=z-x$ and $B=z+x$ satisfy $AB=qd$, $A<B$ and $A\equiv B\pmod 2$.  Conversely, every such factorisation
+of $qd$ for which $x=(B-A)/2$ is prime to $q$ gives two roots $x<z$ of the class of $x^2$.  For a fixed $x$, the numbers $z$ obtained
+from $d=1,\dots,D$ are all the roots of that class in the interval $(x,\sqrt{x^2+qD}\,]$; in increasing order, the $j$-th of them closes
+the window of $j+1$ elements that starts at $x$, and its length is $d+1$.  This finds every window of at most $D+1$ terms, wherever it lies.
+
+The program \texttt{direct.py} does this from the divisors of $qd$, with $D=375=n(32)-2$.  For the \numExcCount\ moduli of
+Proposition~\ref{prop:32}, of which \numExcAbove\ are larger than $10^6$, it found \numExcWindows\ pairs $(x,z)$ and no bad window; among the
+windows with $9\le c\le 16$ elements the smallest excess of the length over $n(c)$ is \numExcMargin\ (for $c=\numExcMarginC$, $q=\numExcMarginQ$).
+It agrees with an enumeration of all classes and roots, written separately, for every $q\le\numDirectTestQ$ and for the
+\numCrossModuli\ moduli of the list below $10^5$.  The formula for $k_q(E)$ in Lemma~\ref{lem:div} was compared with a listing of the roots
+for every $q\le\numVerifyQ$ and every divisor, and the list of moduli with a search through all \numVerifyRho\ moduli $q\le 3\cdot 10^6$ with
+$\rho(q)=32$, which contain \numVerifyExc\ of the list.
+
+\subsection{How close other progressions come}
+Table~\ref{tab:records} lists, for $5\le c\le 30$, the least length of a window with $c$ elements over all coprime classes with
+$q\le 10^6$, $q\ne 24$, next to $n(c)$.  \numRunnerText\  Figure~\ref{fig:stairs} shows the comparison.
+
+The scan examines only the windows with $x_m-x_i\le d_{\max}$, so these minima need an argument.  A window with $c$ elements that was not
+examined has $d=x_m-x_i>d_{\max}$ and $d\ge q(c/\rho-1)$, as in the proof of Lemma~\ref{lem:long}, so its length exceeds
+$\max\{d_{\max},\,q(c/\rho-1)\}^2/q+1$.  For $c\le\numCertBound$ this is at least the tabulated length for every $q$.  For
+$c\le 30$ it is so except for \numCertModuli\ moduli, the largest being \numCertMaxQ, and for these the program of
+Section~\ref{sec:direct} found every window of at most \numCertLen\ terms; none is shorter than the table says (\texttt{records.py}).
+
+Among the examined windows with $q>N(i,m)$, where the count of Corollary~\ref{cor:plus} says nothing, the shortest ones with $5\le c\le\numExTop$ elements
+occur for $q\in\{\numExModuli\}$.  These are in the outputs; we did not certify them as minima.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrcrrrr}
+\toprule
+$c$ & $n(c)$ & least length & $q$ & \qquad & $c$ & $n(c)$ & least length & $q$\\
+\midrule
+\numTableRows
+\bottomrule
+\end{tabular}
+\caption{Least number of consecutive terms containing $c$ squares: in $24n+1$, which is $n(c)$, and in any progression with $\gcd(a,q)=1$,
+$q\le 10^6$, $q\ne 24$, with a modulus $q$ for which it occurs.}\label{tab:records}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.052cm,y=0.19cm]
+\draw[->] (0,0)--(218,0) node[right]{\small $N$};
+\draw[->] (0,0)--(0,25.5) node[above]{\small squares};
+\foreach \x in {50,100,150,200} \draw (\x,0)--(\x,-0.4) node[below]{\tiny \x};
+\foreach \y in {5,10,15,20} \draw (0,\y)--(-2,\y) node[left]{\tiny \y};
+\draw[line width=1.2pt] \numStairA;
+\draw[line width=0.4pt] \numStairB;
+\node[anchor=west] at (150,23.2) {\small $24n+1$};
+\node[anchor=west] at (165,16.0) {\small best $q\ne 24$};
+\end{tikzpicture}
+\caption{The largest number of squares in $N$ consecutive terms: of $24n+1$ (thick), and of any progression with
+$\gcd(a,q)=1$, $q\le 10^6$, $q\ne 24$ (thin).  The thin curve is above the thick one only at $N=5$, and from the fifth square on it reaches each level later.}\label{fig:stairs}
+\end{figure}
+
+\section{What remains}
+
+By Theorems \ref{thm:comp} and \ref{thm:half} and Lemma~\ref{lem:red}, if \eqref{strong} fails then it fails for some
+$\gcd(a,q)=1$ with
+\[
+q>10^6,\qquad \rho(q)\ge 64,\qquad 13\le c\le\tfrac12\rho(q),\qquad 53\le N<n(c),
+\]
+where the $c$ roots lie in different classes modulo $q$.  The first open case is $\rho(q)=64$: that is $q=2^em$ with $m$ odd and
+$(e,\omega(m))\in\{(0,6),(1,6),(2,5)\}$ or $e\ge 3$, $\omega(m)=4$.  There a counterexample would consist of $13$ to $32$ squares
+among $53$ to $376$ terms, so an extension of \cite{GJX} to $N\le 376$ would settle it.
+
+The method of Section~\ref{sec:32} does not reduce this case to finitely many moduli.  Let $q=P_1\cdots P_6$ be odd.  A divisor $E$ with
+$k_q(E)<13$ is a product of at most three of the $P_j$, so $E^2\le q\,P_4P_5P_6/(P_1P_2P_3)$, and the inequality $E^2<q(N-1)$ of
+Lemma~\ref{lem:div} is no contradiction for $N\ge 53$ whenever $P_4P_5P_6<52\,P_1P_2P_3$.  There are infinitely many such $q$: products of six
+prime powers of comparable size.  Remark~\ref{rem:window} gives further necessary conditions, which we could not make decisive.
+
+The difficulty is the one that all approaches meet: moduli with many prime factors have many classes of roots, and nothing
+elementary prevents half of them from crowding into a short interval; compare the third open problem of \cite{GW}.  The bounds $\sqrt N\log q$ and $\sqrt N\log N$ quoted in the introduction
+are of the right order only up to the logarithm, and \eqref{strong} asks for the exact constant.
+
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
 are due to Claude.
 
-\begin{thebibliography}{9}
+The work was done in two sessions and reviewed in a third.  In the first, Claude was asked to prove or disprove the conjecture; it produced notes with
+the reduction, the root count, a bound $\sqrt N\log q$, the pruning argument of Lemma~\ref{lem:long}, and the C program, which
+it ran for $q\le 2\cdot 10^5$.  In the second, Claude reviewed those notes, wrote the second program and reproduced the
+run, extended it to $q\le 10^6$, found the bounds of the first session in \cite{CG}, and proved parts (b) and (c) of Theorem~\ref{thm:half}.  It then found \cite{GW}, and added Section~\ref{sec:32} after reading it: the idea of counting roots modulo a divisor of $q$ is taken from there.  Before release a third session of Claude read the draft against the sources; it corrected the statement of Lemma~\ref{lem:shift} about ties and added \cite{Yu3}.  The notes of the first session and both programs, with their outputs, are in the repository \cite{repo}.
+
+Of the works cited, \cite{BD,CG,GJX,GW,Kr,No,Yu2} were read, \cite{CG} and \cite{GJX} in part; of \cite{Yu1,Yu3} only the abstracts were read; \cite{BGP,BZ,Ru,Sz}
+are cited from these.
+
+\begin{thebibliography}{99}
+\bibitem{BGP} E. Bombieri, A. Granville and J. Pintz, Squares in arithmetic progressions, \emph{Duke Math. J.} \textbf{66} (1992), 369--385.
+\bibitem{BZ} E. Bombieri and U. Zannier, A note on squares in arithmetic progressions, II, \emph{Atti Accad. Naz. Lincei Rend. Lincei Mat. Appl.} \textbf{13} (2002), 69--75.
+\bibitem{BD} J. Bourgain and C. Demeter, On the number of $k$th powers inside arithmetic progressions, arXiv:1811.11919, 2018.
+\bibitem{CG} J. Cilleruelo and A. Granville, Lattice points on circles, squares in arithmetic progressions and sumsets of squares, in \emph{Additive Combinatorics}, CRM Proc. Lecture Notes \textbf{43}, Amer. Math. Soc., 2007, 241--262; arXiv:math/0608109.
+\bibitem{GW} GeWu SciLab, Arithmetic progressions with the most $k$th powers, Zenodo, 1 December 2026, doi:10.5281/zenodo.24711080.
+\bibitem{GJX} E. Gonz\'alez-Jim\'enez and X. Xarles, On a conjecture of Rudin on squares in arithmetic progressions, \emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76; arXiv:1301.5122.
+\bibitem{Kr} A. Kravatskiy, Rudin's conjecture on squares in arithmetic progressions from the $abc$ conjecture, arXiv:2611.37753, 2026.
+\bibitem{No} S. Novakovi\'c, A comment on the number of $k$-th powers inside arithmetic progressions, arXiv:2607.15895, 2026.
+\bibitem{repo} Programs, outputs and notes for this paper: \url{https://github.com/tarab-ai/cp-rudin-strong-conjecture}.
+\bibitem{Ru} W. Rudin, Trigonometric series with gaps, \emph{J. Math. Mech.} \textbf{9} (1960), 203--227.
+\bibitem{Sz} E. Szemer\'edi, The number of squares in an arithmetic progression, \emph{Studia Sci. Math. Hungar.} \textbf{9} (1974), 417.
+\bibitem{Yu1} Y. Yu, An explicit starting-term cutoff for the strong Rudin conjecture (Wikipedia formulation), Zenodo, 1 December 2026, doi:10.5281/zenodo.24709945.
+\bibitem{Yu3} Y. Yu, Strong Rudin conjecture holds for large starts and restricted common differences at large lengths: a starting-term cutoff for the strong form of Rudin's conjecture (Wikipedia), Zenodo, 3 December 2026, doi:10.5281/zenodo.24804249.
+\bibitem{Yu2} Y. Yu, Strong Rudin conjecture holds for large first terms and restricted common differences: a factorial-refined starting-term cutoff for the strong Rudin conjecture, the formulation of Gonz\'alez-Jim\'enez and Xarles, version 2, Zenodo, 15 December 2026, doi:10.5281/zenodo.25238838.
 \end{thebibliography}
 
 \end{document}

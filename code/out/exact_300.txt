@@ -1,0 +1,7 @@
+moduli 2..300, every coprime class, every window of roots below 40 q (4059581 windows), exact integers:
+  rho(q) differs from the product formula in 0 classes ; largest rho/sqrt(q) apart from q = 24: 1.4606 at q = 120 (sqrt(8/3) = 1.6330, 16/sqrt(120) = 1.4606)
+  Lemma B failures (j = 2..8): 0 ; tightest case: log span^(2j-2) / log q^(j-2) = 1.692 at q = 280, j = 4
+  Proposition A failures: 0 ; Theorem C failures: 0
+  windows with more squares than 24n+1 and N != 5: 0 []
+  non-coprime progressions (q <= 120, a <= 4q, n < 400, brute force on the terms themselves): windows with N >= 6 beating 24n+1: 0
+  f(N) for N = 1..9: [1, 2, 3, 3, 3, 4, 4, 5, 5]

@@ -1,0 +1,2 @@
+TEST qmax=2500 dmax=91 agree=1
+direct method and brute force agree for every 2 <= q <= 2500 on the least length for every c and on the bad windows, windows of length <= 92

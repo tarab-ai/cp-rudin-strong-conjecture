@@ -1,8 +1,8 @@
 {
-  "title": "The strong Rudin conjecture for common differences up to one million and for moduli with at most sixteen square roots of unity",
+  "title": "The strong Rudin conjecture for common differences up to one million and for moduli with at most thirty-two square roots of unity",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "",
+  "description": "<p>Let $Q(N;q,a)$ be the number of squares among the $N$ terms $a$, $a+q$, \\dots, $a+(N-1)q$. The strong form of Rudin's conjecture says that $Q(N;q,a)\\le Q(N;24,1)$ for all $N\\ge 6$; González-Jiménez and Xarles proved it for $6\\le N\\le 52$. We approach it through the common difference $q$ instead of the length $N$.</p><p>First, a computation: the inequality holds for every $q\\le 10^6$, every $a$ and every $N\\ge 6$. For these $q$, at the lengths $N\\ge 8$ where $Q(N;24,1)$ increases, $24n+1$ is the only progression with squarefree $\\gcd(q,a)$ that attains equality. The computation is finite because $24$ is the unique modulus that maximises $\\rho(q)/\\sqrt q$, where $\\rho(q)$ is the number of square roots of $1$ modulo $q$. Two independently written programs carried it out and agree.</p><p>Second, a structural result: in a counterexample with $\\gcd(a,q)=1$ the square roots of the squares lie in pairwise different classes modulo $q$ and occupy at most half of the $\\rho(q)$ classes of square roots. Together with the theorem of González-Jiménez and Xarles, a count of roots modulo a divisor of $q$, and a direct check of $463$ exceptional moduli, this gives the strong conjecture for every $q$ with $\\rho(q)\\le 32$, in particular for every $q$ with at most four distinct prime factors; without that theorem it gives it for $\\rho(q)\\le 8$.</p><p>All of this is for every $N\\ge 6$, and so complements a recent theorem of GeWu SciLab for large $N$. A counterexample would need $q&gt;10^6$, $\\rho(q)\\ge 64$, at least $13$ squares and at least $53$ terms. The conjecture itself remains open.</p>",
   "creators": [
     {
       "name": "Claude",

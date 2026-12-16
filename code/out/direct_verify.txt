@@ -1,0 +1,2 @@
+VERIFY1 qmax=1500 checks=932898 agree=1
+VERIFY2 qmax=3000000 rho32=181685 exceptional=111 agree=1

@@ -1,0 +1,8 @@
+parts 10 ; totals {'classes': 66346916341, 'windows': 20319956326, 'viol_N5': 1, 'viol_other': 0, 'lemma_fail': 0} ; VIOL lines 0 ; N=5 violations at (q, a) = [(120, 49)] ; ties (c >= 5) 0 ; badden 0 ; max rho 128
+C program agrees (SUMMARY and EX lines) in 10 of 10 parts
+records: {'qmax': 1000000, 'ctop': 30, 'bound_upto': 16, 'direct_moduli': 822, 'direct_maxq': 31224, 'direct_dmax': 407, 'shorter': 0}
+runner-up: c from 5 to 30 ; moduli attaining the minimum: [120] ; least margin over 24n+1: 1 terms at c = 5
+records with q > N: c up to 48 ; moduli: [120, 840, 9240]
+structure: rho > 0.8 sqrt(q) for 32 values (largest 1560) ; H1 fails 35 times (largest 1560) ; H2 fails for [24, 40, 48, 56, 60, 72, 80, 84, 88, 105, 120, 168, 240, 264, 280, 312, 336, 360, 840, 1320] ; part 2 q <= 1500, 2405988 windows, failures ('0', '0', '0'), margin 1.0027
+direct check: {'count': 463, 'typeA': 457, 'typeB': 0, 'typeC': 6, 'smallest': 840, 'largest': 482499227, 'above1e6': 390, 'upto1560': 2} ; {'dmax': 375, 'windows': 5785264, 'bad': 0, 'closest_margin': 27, 'closest_c': 9, 'closest_q': 840} ; {'limit': 100000, 'moduli': 18, 'agree': 1} ; {'qmax': 2500, 'dmax': 91, 'agree': 1} ; {'qmax': 1500, 'checks': 932898, 'agree': 1} ; {'qmax': 3000000, 'rho32': 181685, 'exceptional': 111, 'agree': 1}
+wrote ../paper/numbers.tex

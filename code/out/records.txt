@@ -1,0 +1,28 @@
+c=5 R=9 at q=120 ; moduli not settled by the bound: 0
+c=6 R=15 at q=120 ; moduli not settled by the bound: 0
+c=7 R=19 at q=120 ; moduli not settled by the bound: 0
+c=8 R=24 at q=120 ; moduli not settled by the bound: 0
+c=9 R=32 at q=120 ; moduli not settled by the bound: 0
+c=10 R=43 at q=120 ; moduli not settled by the bound: 0
+c=11 R=50 at q=120 ; moduli not settled by the bound: 0
+c=12 R=58 at q=120 ; moduli not settled by the bound: 0
+c=13 R=70 at q=120 ; moduli not settled by the bound: 0
+c=14 R=86 at q=120 ; moduli not settled by the bound: 0
+c=15 R=96 at q=120 ; moduli not settled by the bound: 0
+c=16 R=107 at q=120 ; moduli not settled by the bound: 0
+c=17 R=123 at q=120 ; moduli not settled by the bound: 227
+c=18 R=144 at q=120 ; moduli not settled by the bound: 368
+c=19 R=157 at q=120 ; moduli not settled by the bound: 95
+c=20 R=171 at q=120 ; moduli not settled by the bound: 30
+c=21 R=191 at q=120 ; moduli not settled by the bound: 26
+c=22 R=217 at q=120 ; moduli not settled by the bound: 30
+c=23 R=233 at q=120 ; moduli not settled by the bound: 19
+c=24 R=250 at q=120 ; moduli not settled by the bound: 10
+c=25 R=274 at q=120 ; moduli not settled by the bound: 9
+c=26 R=305 at q=120 ; moduli not settled by the bound: 13
+c=27 R=324 at q=120 ; moduli not settled by the bound: 9
+c=28 R=344 at q=120 ; moduli not settled by the bound: 6
+c=29 R=372 at q=120 ; moduli not settled by the bound: 7
+c=30 R=408 at q=120 ; moduli not settled by the bound: 8
+RECORDS qmax=1000000 ctop=30 bound_upto=16 direct_moduli=822 direct_maxq=31224 direct_dmax=407 shorter=0
+among the moduli checked directly, the record length is attained at (c, q): []
